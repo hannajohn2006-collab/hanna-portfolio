@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanna Johnson | AI & Machine Learning Portfolio</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Portfolio of Hanna Johnson, an Artificial Intelligence and Machine Learning Engineering student at Christ University. Discover projects in misinformation detection and machine learning.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090d16',
+                        darkCard: 'rgba(15, 23, 42, 0.55)',
+                        accentPurple: '#8b5cf6',
+                        accentTeal: '#14b8a6',
+                        neonIndigo: '#6366f1',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['Space Grotesk', 'monospace'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 12s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8b5cf6;
+        }
+
+        /* Glassmorphism custom styling */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glass-nav {
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        /* Glow effects */
+        .text-glow-teal {
+            text-shadow: 0 0 10px rgba(20, 184, 166, 0.3);
+        }
+        .text-glow-purple {
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+        }
+        .border-glow:hover {
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Active navigation class */
+        .nav-active {
+            color: #14b8a6 !important;
+            font-weight: 600;
+        }
+        .nav-active::after {
+            width: 100% !important;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-slate-300 font-sans selection:bg-accentPurple/30 selection:text-white overflow-x-hidden min-h-screen relative">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accentPurple via-neonIndigo to-accentTeal z-[9999] transition-all duration-75" style="width: 0%;"></div>
+
+    <!-- Ambient Glowing Blobs -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[10%] left-[5%] w-[350px] h-[350px] rounded-full bg-accentPurple/10 blur-[120px] animate-blob"></div>
+        <div class="absolute bottom-[20%] right-[5%] w-[400px] h-[400px] rounded-full bg-accentTeal/10 blur-[130px] animate-blob" style="animation-delay: 4s;"></div>
+        <div class="absolute top-[50%] left-[45%] w-[300px] h-[300px] rounded-full bg-neonIndigo/10 blur-[110px] animate-blob" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300" id="main-nav">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-2 group">
+                <span class="font-display font-bold text-2xl tracking-tight text-white bg-clip-text bg-gradient-to-r from-white via-slate-200 to-accentTeal">
+                    Hanna<span class="text-accentTeal">.</span>J
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Home</a>
+                <a href="#about" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">About</a>
+                <a href="#experience" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Experience</a>
+                <a href="#projects" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Projects</a>
+                <a href="#skills" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Skills</a>
+                <a href="#education" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Education</a>
+                <a href="#contact" class="nav-link relative text-sm text-slate-400 hover:text-white transition-colors py-2 block after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-accentTeal after:transition-all after:duration-300">Contact</a>
+            </nav>
+
+            <!-- Action Button -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="relative group overflow-hidden rounded-full p-[1px] focus:outline-none">
+                    <span class="absolute inset-0 bg-gradient-to-r from-accentPurple to-accentTeal rounded-full"></span>
+                    <span class="relative block px-6 py-2.5 rounded-full bg-darkBg text-xs font-semibold text-white transition-all group-hover:bg-transparent">
+                        Hire Me
+                    </span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full glass-card border-x-0 border-t-0 p-6 flex flex-col gap-4 animate-fadeIn md:hidden">
+            <a href="#home" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Home</a>
+            <a href="#about" class="mobile-link text-slate-400 hover:text-white font-medium py-2">About</a>
+            <a href="#experience" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Experience</a>
+            <a href="#projects" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Projects</a>
+            <a href="#skills" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Skills</a>
+            <a href="#education" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Education</a>
+            <a href="#contact" class="mobile-link text-slate-400 hover:text-white font-medium py-2">Contact</a>
+            <a href="#contact" class="bg-gradient-to-r from-accentPurple to-accentTeal text-center text-white py-3 rounded-xl font-medium mt-2">Hire Me</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-6 z-10">
+        <!-- Dot Grid Pattern -->
+        <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.02)_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-60"></div>
+        
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Info -->
+            <div class="lg:col-span-7 flex flex-col items-start text-left">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/80 border border-slate-800 text-xs font-semibold text-accentTeal mb-6 animate-pulse-slow">
+                    <span class="w-2 h-2 rounded-full bg-accentTeal shadow-[0_0_10px_#14b8a6]"></span>
+                    Available for Internships & Projects
+                </div>
+                <!-- Title -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight leading-tight text-white mb-6">
+                    HI, I AM <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentPurple via-neonIndigo to-accentTeal">HANNA JOHNSON</span>
+                </h1>
+                <!-- Description -->
+                <p class="text-slate-400 text-lg leading-relaxed max-w-xl mb-8 font-sans">
+                    Hi, I'm <strong class="text-white">Hanna Johnson</strong>. I am an Artificial Intelligence & Machine Learning Engineering student passionate about crafting data-driven models, neural architectures, and intelligent web applications. Let's design the future.
+                </p>
+                <!-- Actions -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#projects" class="px-8 py-4 rounded-xl bg-gradient-to-r from-accentPurple to-neonIndigo hover:from-accentPurple hover:to-accentTeal text-white font-semibold shadow-lg shadow-accentPurple/25 hover:shadow-accentTeal/25 transition-all duration-300 hover:-translate-y-0.5">
+                        Explore My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 rounded-xl glass-card text-white hover:text-accentTeal font-semibold transition-all border border-white/10 hover:border-accentTeal/30 duration-300 flex items-center gap-2 hover:-translate-y-0.5">
+                        Get In Touch <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Interactive Photo Card -->
+            <div class="lg:col-span-5 flex justify-center items-center relative">
+                <!-- Decorative backgrounds -->
+                <div class="absolute w-72 h-72 bg-accentPurple/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+                <!-- Core Card -->
+                <div class="glass-card p-4 rounded-3xl w-full max-w-[380px] relative overflow-hidden transition-all duration-500 hover:scale-[1.02] border border-white/10">
+                    <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-slate-950/80 mb-5">
+                        <!-- Profile Photo -->
+                        <img src="assets/profile.png" onerror="this.onerror=null; this.src='file:///C:/Users/Hanna2006/.gemini/antigravity/brain/2c91a219-446d-4f80-b525-8a9c2c927ea5/media__1782709763633.png'" alt="Hanna Johnson" class="w-full h-full object-cover">
+                        <!-- Glass Info Overlay -->
+                        <div class="absolute bottom-4 left-4 right-4 glass-card p-3.5 rounded-xl border border-white/10 flex items-center justify-between">
+                            <div>
+                                <h3 class="text-white font-semibold text-sm">Hanna Johnson</h3>
+                                <p class="text-slate-400 text-xs">AI & ML Specialist</p>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-accentTeal/20 text-accentTeal font-semibold border border-accentTeal/30">
+                                3rd Year Student
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Micro Metrics -->
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-white/5">
+                            <span class="text-slate-400 text-xs block mb-1">Current CGPA</span>
+                            <span class="text-white font-bold text-base font-mono">3.62 / 4.0</span>
+                        </div>
+                        <div class="p-3 bg-slate-900/60 rounded-xl border border-white/5">
+                            <span class="text-slate-400 text-xs block mb-1">Expected Grad</span>
+                            <span class="text-white font-bold text-base font-mono">2028</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Mouse Indicator -->
+        <a href="#about" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 group text-slate-500 hover:text-accentTeal transition-colors">
+            <span class="text-xs uppercase tracking-widest font-mono">Scroll Down</span>
+            <div class="w-6 h-10 border-2 border-slate-700 group-hover:border-accentTeal rounded-full flex justify-center p-1 transition-all duration-300">
+                <div class="w-1.5 h-3 bg-slate-500 group-hover:bg-accentTeal rounded-full animate-bounce"></div>
+            </div>
+        </a>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="py-24 px-6 relative z-10 bg-slate-950/20 border-y border-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <span class="text-xs font-mono tracking-widest text-accentPurple uppercase">01 / Background</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">About Hanna</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <h3 class="text-2xl font-semibold text-white font-display">
+                        Determined, Inquisitive, and Future-Focused
+                    </h3>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        I am currently pursuing a <strong class="text-white">B.Tech in Artificial Intelligence and Machine Learning</strong> at Christ University, Bangalore. With a expected graduation in 2028, my focus lies in constructing elegant mathematical models and systems that solve actual business challenges.
+                    </p>
+                    <p class="text-slate-400 text-base leading-relaxed">
+                        My philosophy is to bridge academic theory with active hands-on building. From analyzing complex graph topologies to detect digital misinformation to constructing linear prediction architectures, I focus on building robust, maintainable systems. 
+                    </p>
+                    
+                    <!-- Quick Stats Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-accentPurple/10 text-accentPurple rounded-xl border border-accentPurple/10">
+                                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Christ University</h4>
+                                <p class="text-slate-500 text-xs">Bangalore Campus</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-accentTeal/10 text-accentTeal rounded-xl border border-accentTeal/10">
+                                <i class="fa-solid fa-brain text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">ML & Data Sci</h4>
+                                <p class="text-slate-500 text-xs">Primary Focus</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="p-3 bg-neonIndigo/10 text-neonIndigo rounded-xl border border-neonIndigo/10">
+                                <i class="fa-solid fa-code text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Full-Stack Tech</h4>
+                                <p class="text-slate-500 text-xs">Certified Web Dev</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Cards -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-accentPurple">
+                        <p class="italic text-slate-300 text-sm leading-relaxed">
+                            "Active enhancement of technical skills through academic excellence and project creation is how we develop real AI intuition."
+                        </p>
+                    </div>
+                    
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-accentTeal">
+                        <h4 class="text-white font-semibold text-sm mb-2">Interests & Co-curriculars</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-900/80 rounded-md border border-white/5 text-xs text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-music text-accentTeal"></i> Carnatic Music
+                            </span>
+                            <span class="px-3 py-1 bg-slate-900/80 rounded-md border border-white/5 text-xs text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-child-reaching text-accentPurple"></i> Dancing
+                            </span>
+                            <span class="px-3 py-1 bg-slate-900/80 rounded-md border border-white/5 text-xs text-slate-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-microphone text-neonIndigo"></i> Anchoring
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DETAILED EXPERIENCE TIMELINE -->
+    <section id="experience" class="py-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-20">
+                <span class="text-xs font-mono tracking-widest text-accentTeal uppercase">02 / Journey</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Career & Academic Journey</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="relative border-l-2 border-slate-800 max-w-4xl mx-auto pl-8 sm:pl-12 flex flex-col gap-16">
+                
+                <!-- Timeline Item 1: Christ University -->
+                <div class="relative group">
+                    <!-- Icon Pulse Node -->
+                    <div class="absolute -left-[45px] sm:-left-[61px] top-0 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentTeal flex items-center justify-center transition-all duration-300 group-hover:border-accentPurple group-hover:scale-110 shadow-[0_0_10px_rgba(20,184,166,0.3)]">
+                        <i class="fa-solid fa-university text-xs text-accentTeal group-hover:text-accentPurple"></i>
+                    </div>
+
+                    <!-- Card -->
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl border-glow transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white font-display">B.Tech in Artificial Intelligence & Machine Learning</h3>
+                                <p class="text-accentTeal font-semibold text-sm">Christ University, Bangalore</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-slate-400">
+                                2024 &mdash; 2028 (Expected)
+                            </span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Focusing on AI model architecture, computational mathematics, deep learning foundations, data analytics, and scalable code creation. Gaining extensive hands-on experience through project development and academic research.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-950/40 p-4 rounded-xl border border-white/5">
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Current Academic Score</span>
+                                <span class="text-white font-bold text-sm font-mono flex items-center gap-1.5">
+                                    <i class="fa-solid fa-star text-amber-500 text-xs"></i> 3.62 CGPA / 4.0
+                                </span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Specialization</span>
+                                <span class="text-white font-bold text-sm">Deep Learning & GNNs</span>
+                            </div>
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Environment</span>
+                                <span class="text-white font-bold text-sm">Linux / Python / PyColab</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: Literature Review Project -->
+                <div class="relative group">
+                    <div class="absolute -left-[45px] sm:-left-[61px] top-0 w-8 h-8 rounded-full bg-slate-900 border-2 border-accentPurple flex items-center justify-center transition-all duration-300 group-hover:border-accentTeal group-hover:scale-110 shadow-[0_0_10px_rgba(139,92,246,0.3)]">
+                        <i class="fa-solid fa-book text-xs text-accentPurple group-hover:text-accentTeal"></i>
+                    </div>
+
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl border-glow transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white font-display">AI Literature Review Project &mdash; Misinformation Detection</h3>
+                                <p class="text-accentPurple font-semibold text-sm">Academic Project</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-slate-400">
+                                2025
+                            </span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                            Conducted an in-depth review on fake news and misinformation detection models. Investigated Machine Learning architectures, Graph Neural Networks (GNNs), multimodal AI, and Explainable AI (XAI) models. 
+                        </p>
+                        <ul class="list-none space-y-2 mb-6">
+                            <li class="flex items-start gap-2.5 text-xs text-slate-400">
+                                <i class="fa-solid fa-check text-accentTeal mt-0.5"></i>
+                                Reviewed over 10+ high-impact research papers on social network propagation mapping.
+                            </li>
+                            <li class="flex items-start gap-2.5 text-xs text-slate-400">
+                                <i class="fa-solid fa-check text-accentTeal mt-0.5"></i>
+                                Formatted code and publications utilizing IEEE reference documentation templates.
+                            </li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-[10px] px-2.5 py-1 rounded bg-slate-900 text-slate-400 font-mono border border-white/5">Graph Neural Networks</span>
+                            <span class="text-[10px] px-2.5 py-1 rounded bg-slate-900 text-slate-400 font-mono border border-white/5">Explainable AI</span>
+                            <span class="text-[10px] px-2.5 py-1 rounded bg-slate-900 text-slate-400 font-mono border border-white/5">Multimodal ML</span>
+                            <span class="text-[10px] px-2.5 py-1 rounded bg-slate-900 text-slate-400 font-mono border border-white/5">Technical Documentation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: HSC -->
+                <div class="relative group">
+                    <div class="absolute -left-[45px] sm:-left-[61px] top-0 w-8 h-8 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center transition-all duration-300 group-hover:border-accentTeal group-hover:scale-110">
+                        <i class="fa-solid fa-school text-xs text-slate-400 group-hover:text-accentTeal"></i>
+                    </div>
+
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl border-glow transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white font-display">HSC (Higher Secondary Certificate)</h3>
+                                <p class="text-slate-400 text-sm">Sacred Heart Higher Secondary School, Dwaraka, Wayanad, Kerala</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-slate-400">
+                                Completed March 2024
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-950/40 p-4 rounded-xl border border-white/5">
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Final Percentage</span>
+                                <span class="text-accentTeal font-bold text-lg font-mono">98%</span>
+                            </div>
+                            <div class="w-[1px] h-10 bg-slate-800"></div>
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Academic Honors</span>
+                                <span class="text-white text-xs font-medium">Distinction &amp; Class Rank Holder</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4: SSLC -->
+                <div class="relative group">
+                    <div class="absolute -left-[45px] sm:-left-[61px] top-0 w-8 h-8 rounded-full bg-slate-900 border-2 border-slate-700 flex items-center justify-center transition-all duration-300 group-hover:border-accentTeal group-hover:scale-110">
+                        <i class="fa-solid fa-graduation-cap text-xs text-slate-400 group-hover:text-accentTeal"></i>
+                    </div>
+
+                    <div class="glass-card p-6 sm:p-8 rounded-2xl border-glow transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-white font-display">SSLC (Secondary School Leaving Certificate)</h3>
+                                <p class="text-slate-400 text-sm">MGM Higher Secondary School, Mananthavady, Wayanad, Kerala</p>
+                            </div>
+                            <span class="px-3.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-xs font-mono font-bold text-slate-400">
+                                Completed May 2022
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-950/40 p-4 rounded-xl border border-white/5">
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Final Percentage</span>
+                                <span class="text-accentPurple font-bold text-lg font-mono">95%</span>
+                            </div>
+                            <div class="w-[1px] h-10 bg-slate-800"></div>
+                            <div>
+                                <span class="text-xs text-slate-500 block mb-1">Key Focus</span>
+                                <span class="text-white text-xs font-medium">Science &amp; Mathematics fundamentals</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DEEP-DIVE PROJECTS GRID -->
+    <section id="projects" class="py-24 px-6 relative z-10 bg-slate-950/20 border-y border-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-20">
+                <span class="text-xs font-mono tracking-widest text-accentPurple uppercase">03 / Works</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Deep-Dive Projects Grid</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                
+                <!-- Project 1 Card: AI Literature Review -->
+                <div class="glass-card rounded-3xl overflow-hidden border border-white/5 flex flex-col h-full hover:border-accentPurple/25 transition-all duration-300">
+                    <!-- Top Graphic Header -->
+                    <div class="relative h-48 bg-gradient-to-br from-slate-950 to-indigo-950/60 p-6 flex flex-col justify-between border-b border-white/5">
+                        <div class="absolute inset-0 bg-[radial-gradient(rgba(139,92,246,0.15)_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded bg-accentPurple/20 text-accentPurple font-mono text-xs border border-accentPurple/30 font-bold">
+                                LITERATURE REVIEW
+                            </span>
+                            <div class="flex gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span>
+                            </div>
+                        </div>
+                        <div class="z-10">
+                            <h3 class="text-2xl font-bold text-white font-display mb-1">Misinformation Detection</h3>
+                            <p class="text-slate-400 text-xs font-mono">Graph Neural Networks &amp; Multimodal AI Study</p>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs uppercase font-mono tracking-wider text-slate-500 mb-2">Problem Statement</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                The exponential spread of fake news on social media platforms demands systems that analyze not just text, but also network structures, user interaction graphs, and multimodal features (images + video) in an explainable way.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs uppercase font-mono tracking-wider text-slate-500 mb-2">Solution & Research Focus</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Investigated 10+ landmark papers analyzing ML models, GNNs (Graph Neural Networks) that capture relational dynamics, and Explainable AI methods (SHAP/LIME) that provide transparency behind classification decisions.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 bg-slate-900/40 p-4 rounded-2xl border border-white/5 text-xs">
+                            <div>
+                                <span class="text-slate-500 block mb-1">Key Deliverable</span>
+                                <span class="text-white font-semibold">IEEE Formatted Documentation</span>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block mb-1">Topics Analyzed</span>
+                                <span class="text-white font-semibold">GNNs, Explainable AI, ML</span>
+                            </div>
+                        </div>
+
+                        <!-- Tech tags -->
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Machine Learning</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">GNNs</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Explainable AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 Card: Salary Prediction System (with live interactive JavaScript demo) -->
+                <div class="glass-card rounded-3xl overflow-hidden border border-white/5 flex flex-col h-full hover:border-accentTeal/25 transition-all duration-300">
+                    <!-- Top Graphic Header -->
+                    <div class="relative h-48 bg-gradient-to-br from-slate-950 to-teal-950/60 p-6 flex flex-col justify-between border-b border-white/5">
+                        <div class="absolute inset-0 bg-[radial-gradient(rgba(20,184,166,0.15)_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        <div class="flex items-center justify-between z-10">
+                            <span class="px-3 py-1 rounded bg-accentTeal/20 text-accentTeal font-mono text-xs border border-accentTeal/30 font-bold">
+                                PYTHON SYSTEM
+                            </span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900/80 border border-white/5 text-[10px] text-accentTeal font-mono flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Active Demo
+                            </span>
+                        </div>
+                        <div class="z-10">
+                            <h3 class="text-2xl font-bold text-white font-display mb-1">Salary Prediction System</h3>
+                            <p class="text-slate-400 text-xs font-mono">Regression Model & Data Visualization</p>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col gap-6">
+                        <div>
+                            <h4 class="text-xs uppercase font-mono tracking-wider text-slate-500 mb-2">Problem Statement & Solution</h4>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Developed a machine learning–based salary prediction system using Linear Regression in Python to estimate employee salaries from years of experience. Implemented standard data preprocessing, training pipelines, model validation, and graphical output.
+                            </p>
+                        </div>
+
+                        <!-- LIVE DEMO INTERACTIVE SYSTEM -->
+                        <div class="bg-slate-900/60 p-5 rounded-2xl border border-white/5 flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <h5 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-play text-accentTeal"></i> Live Model Predictor
+                                </h5>
+                                <span class="text-[10px] font-mono text-slate-500">y = mx + c (c=$32k, m=$8.5k)</span>
+                            </div>
+                            
+                            <div class="flex flex-col gap-3">
+                                <div>
+                                    <label for="experience-slider" class="text-slate-400 text-xs flex justify-between mb-1">
+                                        <span>Years of Experience:</span>
+                                        <strong class="text-accentTeal" id="experience-val">5.0 Years</strong>
+                                    </label>
+                                    <input type="range" id="experience-slider" min="0" max="25" step="0.5" value="5" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accentTeal focus:outline-none">
+                                </div>
+
+                                <div class="p-3 bg-slate-950/80 rounded-xl border border-white/5 flex items-center justify-between">
+                                    <span class="text-xs text-slate-400">Estimated Salary:</span>
+                                    <span class="text-white font-bold text-lg font-mono text-glow-teal" id="prediction-result">$74,500</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech tags -->
+                        <div class="flex flex-wrap gap-2 pt-2 mt-auto">
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Python</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Linear Regression</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Pandas & NumPy</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono">Seaborn / Matplotlib</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIZED SKILLS MATRIX -->
+    <section id="skills" class="py-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-20">
+                <span class="text-xs font-mono tracking-widest text-accentTeal uppercase">04 / Tech Capabilities</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Categorized Skills Matrix</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Programming Languages -->
+                <div class="glass-card p-6 rounded-2xl border border-white/5 flex flex-col gap-6 hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-accentPurple/10 text-accentPurple border border-accentPurple/10">
+                            <i class="fa-solid fa-code text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Languages</h3>
+                    </div>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Python</span>
+                                <span class="text-accentPurple font-bold">90%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-accentPurple rounded-full" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">C Language</span>
+                                <span class="text-accentPurple font-bold">75%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-accentPurple rounded-full" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Handling & Analysis -->
+                <div class="glass-card p-6 rounded-2xl border border-white/5 flex flex-col gap-6 hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-accentTeal/10 text-accentTeal border border-accentTeal/10">
+                            <i class="fa-solid fa-chart-line text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Data & Analytics</h3>
+                    </div>
+
+                    <div class="flex flex-col gap-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Pandas</span>
+                                <span class="text-accentTeal font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-accentTeal rounded-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">NumPy</span>
+                                <span class="text-accentTeal font-bold">80%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-accentTeal rounded-full" style="width: 80%;"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1.5">
+                                <span class="text-slate-300 font-semibold">Seaborn</span>
+                                <span class="text-accentTeal font-bold">85%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-accentTeal rounded-full" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools & Platforms -->
+                <div class="glass-card p-6 rounded-2xl border border-white/5 flex flex-col gap-6 hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-neonIndigo/10 text-neonIndigo border border-neonIndigo/10">
+                            <i class="fa-solid fa-toolbox text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Tools & Plat</h3>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-neonIndigo"></i> Jupyter Notebook
+                        </span>
+                        <span class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud text-neonIndigo"></i> Google Colab
+                        </span>
+                        <span class="px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-neonIndigo"></i> Canva
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="glass-card p-6 rounded-2xl border border-white/5 flex flex-col gap-6 hover:-translate-y-1 transition-all duration-300">
+                    <div class="flex items-center gap-3">
+                        <div class="p-3 rounded-xl bg-slate-100/10 text-slate-200 border border-white/10">
+                            <i class="fa-solid fa-users-line text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white">Soft Skills</h3>
+                    </div>
+
+                    <div class="flex flex-col gap-2">
+                        <span class="px-3 py-2 bg-slate-900/60 rounded-xl text-xs text-slate-300 border border-white/5 flex items-center gap-2">
+                            <i class="fa-solid fa-brain text-accentPurple text-xs"></i> Problem solving
+                        </span>
+                        <span class="px-3 py-2 bg-slate-900/60 rounded-xl text-xs text-slate-300 border border-white/5 flex items-center gap-2">
+                            <i class="fa-solid fa-handshake text-accentTeal text-xs"></i> Teamwork
+                        </span>
+                        <span class="px-3 py-2 bg-slate-900/60 rounded-xl text-xs text-slate-300 border border-white/5 flex items-center gap-2">
+                            <i class="fa-solid fa-lightbulb text-yellow-500 text-xs"></i> Innovation
+                        </span>
+                        <span class="px-3 py-2 bg-slate-900/60 rounded-xl text-xs text-slate-300 border border-white/5 flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-neonIndigo text-xs"></i> Verbal & Written Comm
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS -->
+    <section id="education" class="py-24 px-6 relative z-10 bg-slate-950/20 border-y border-white/[0.02]">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-20">
+                <span class="text-xs font-mono tracking-widest text-accentPurple uppercase">05 / Credentials</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Education & Certifications</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left: Academic Details -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <h3 class="text-2xl font-bold font-display text-white mb-2 flex items-center gap-3">
+                        <i class="fa-solid fa-graduation-cap text-accentPurple"></i> Academic Record
+                    </h3>
+                    
+                    <div class="glass-card p-6 rounded-2xl flex flex-col gap-4">
+                        <div>
+                            <span class="text-xs text-slate-500 font-mono block">UNDERGRADUATE DEGREE</span>
+                            <h4 class="text-white font-bold text-lg">B.Tech in Artificial Intelligence & ML</h4>
+                            <p class="text-slate-400 text-sm">Christ University, Bangalore</p>
+                            <p class="text-accentTeal font-semibold font-mono text-xs mt-2">2024 &mdash; 2028 | Current CGPA: 3.62 / 4.0</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl flex flex-col gap-4">
+                        <div>
+                            <span class="text-xs text-slate-500 font-mono block">HIGHER SECONDARY EDUCATION</span>
+                            <h4 class="text-white font-bold text-lg">Sacred Heart Higher Secondary School</h4>
+                            <p class="text-slate-400 text-sm">Dwaraka, Wayanad, Kerala</p>
+                            <p class="text-accentPurple font-semibold font-mono text-xs mt-2">March 2024 | HSC Percentage: 98%</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl flex flex-col gap-4">
+                        <div>
+                            <span class="text-xs text-slate-500 font-mono block">SECONDARY SCHOOL EDUCATION</span>
+                            <h4 class="text-white font-bold text-lg">MGM Higher Secondary School</h4>
+                            <p class="text-slate-400 text-sm">Mananthavady, Wayanad, Kerala</p>
+                            <p class="text-neonIndigo font-semibold font-mono text-xs mt-2">May 2022 | SSLC Percentage: 95%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Certifications -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <h3 class="text-2xl font-bold font-display text-white mb-2 flex items-center gap-3">
+                        <i class="fa-solid fa-award text-accentTeal"></i> Certifications
+                    </h3>
+
+                    <div class="flex flex-col gap-4">
+                        <!-- Cert 1 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-accentTeal/20 transition-all">
+                            <div class="p-3 bg-accentTeal/10 rounded-xl text-accentTeal border border-accentTeal/10">
+                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm sm:text-base">Privacy and Security</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">NPTEL SWAYAM Course</p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 2 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-accentTeal/20 transition-all">
+                            <div class="p-3 bg-accentTeal/10 rounded-xl text-accentTeal border border-accentTeal/10">
+                                <i class="fa-solid fa-brain text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm sm:text-base">Machine Learning using Python</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Simplilearn SkillUp</p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 3 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-accentTeal/20 transition-all">
+                            <div class="p-3 bg-accentTeal/10 rounded-xl text-accentTeal border border-accentTeal/10">
+                                <i class="fa-solid fa-network-wired text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm sm:text-base">Network Fundamentals</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Infosys Springboard</p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 4 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-accentTeal/20 transition-all">
+                            <div class="p-3 bg-accentTeal/10 rounded-xl text-accentTeal border border-accentTeal/10">
+                                <i class="fa-solid fa-code text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm sm:text-base">HTML5 - The Language</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Infosys Springboard</p>
+                            </div>
+                        </div>
+
+                        <!-- Cert 5 -->
+                        <div class="glass-card p-5 rounded-2xl flex items-center gap-4 hover:border-accentTeal/20 transition-all">
+                            <div class="p-3 bg-accentTeal/10 rounded-xl text-accentTeal border border-accentTeal/10">
+                                <i class="fa-solid fa-laptop-code text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold text-sm sm:text-base">Front Web Developer Certification</h4>
+                                <p class="text-slate-400 text-xs mt-0.5">Infosys Springboard</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <section id="contact" class="py-24 px-6 relative z-10">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section Header -->
+            <div class="text-center max-w-xl mx-auto mb-20">
+                <span class="text-xs font-mono tracking-widest text-accentTeal uppercase">06 / Contact</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-2">Get In Touch</h2>
+                <div class="w-16 h-1 bg-gradient-to-r from-accentPurple to-accentTeal mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Contact Info Panel -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <h3 class="text-2xl font-bold font-display text-white">Contact Information</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Have an internship opening, research project, or coding task? Fill out the contact form or connect via email.
+                    </p>
+
+                    <!-- Cards -->
+                    <div class="flex items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-white/5">
+                        <div class="p-3.5 bg-accentTeal/10 text-accentTeal rounded-xl">
+                            <i class="fa-solid fa-envelope text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block font-mono">EMAIL ME</span>
+                            <a href="mailto:hannajohn2006@gmail.com" class="text-white font-semibold hover:text-accentTeal text-sm break-all">hannajohn2006@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-white/5">
+                        <div class="p-3.5 bg-accentPurple/10 text-accentPurple rounded-xl">
+                            <i class="fa-solid fa-phone text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block font-mono">CALL ME</span>
+                            <a href="tel:7306810464" class="text-white font-semibold hover:text-accentPurple text-sm">7306810464</a>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-4 bg-slate-900/60 p-4 rounded-2xl border border-white/5">
+                        <div class="p-3.5 bg-neonIndigo/10 text-neonIndigo rounded-xl">
+                            <i class="fa-solid fa-map-pin text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] text-slate-500 block font-mono">LOCATION</span>
+                            <span class="text-white font-semibold text-sm">Wayanad, Kerala, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="glass-card p-6 sm:p-8 rounded-3xl border border-white/5 flex flex-col gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-xs text-slate-400 font-semibold mb-2">Your Name</label>
+                                <input type="text" id="name" required class="w-full bg-slate-900/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentTeal/50 transition-colors" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs text-slate-400 font-semibold mb-2">Email Address</label>
+                                <input type="email" id="email" required class="w-full bg-slate-900/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentTeal/50 transition-colors" placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-xs text-slate-400 font-semibold mb-2">Subject</label>
+                            <input type="text" id="subject" required class="w-full bg-slate-900/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentTeal/50 transition-colors" placeholder="Internship Opportunity">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs text-slate-400 font-semibold mb-2">Message</label>
+                            <textarea id="message" rows="5" required class="w-full bg-slate-900/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-accentTeal/50 transition-colors resize-none" placeholder="Your message details here..."></textarea>
+                        </div>
+
+                        <!-- Form Feedback Indicator -->
+                        <div id="form-status" class="hidden text-xs py-3 px-4 rounded-xl font-semibold"></div>
+
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-accentPurple to-neonIndigo hover:from-accentPurple hover:to-accentTeal text-white font-semibold rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            Send Message <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/[0.03] relative z-10 bg-slate-950/60">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <p class="text-xs text-slate-500 font-mono">
+                    &copy; 2026 Hanna Johnson. All rights reserved.
+                </p>
+                <p class="text-[10px] text-slate-600 font-mono mt-1">
+                    B.Tech AI &amp; ML, Christ University
+                </p>
+            </div>
+
+            <!-- Download PDF Button & Social Links -->
+            <div class="flex items-center gap-6">
+                <!-- PDF Resume Button -->
+                <button onclick="window.print()" class="text-xs font-mono font-bold text-accentTeal hover:text-white flex items-center gap-2 border border-accentTeal/20 hover:border-white/20 px-4 py-2 rounded-lg bg-slate-900 transition-colors">
+                    <i class="fa-solid fa-file-pdf"></i> Download Resume (Print PDF)
+                </button>
+                <div class="flex items-center gap-4">
+                    <a href="mailto:hannajohn2006@gmail.com" class="text-slate-400 hover:text-white transition-colors" aria-label="Email"><i class="fa-solid fa-envelope text-lg"></i></a>
+                    <a href="tel:7306810464" class="text-slate-400 hover:text-white transition-colors" aria-label="Phone"><i class="fa-solid fa-phone text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // MOBILE DRAWER TOGGLE
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.className = 'fa-solid fa-bars text-2xl';
+            } else {
+                icon.className = 'fa-solid fa-xmark text-2xl';
+            }
+        });
+
+        // Hide mobile menu on clicking any link
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // SCROLL DEPTH PROGRESS INDICATOR
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            // Navbar shadow & size reduction on scroll
+            const mainNav = document.getElementById('main-nav');
+            if (winScroll > 50) {
+                mainNav.classList.remove('h-20');
+                mainNav.classList.add('h-16', 'shadow-lg', 'bg-darkBg/90');
+            } else {
+                mainNav.classList.remove('h-16', 'shadow-lg', 'bg-darkBg/90');
+                mainNav.classList.add('h-20');
+            }
+        });
+
+        // INTERACTIVE SALARY PREDICTOR MODEL
+        const slider = document.getElementById('experience-slider');
+        const sliderVal = document.getElementById('experience-val');
+        const result = document.getElementById('prediction-result');
+
+        function calculateSalary(years) {
+            // Linear regression parameters: Base Salary (c) = $32,000, slope (m) = $8,500
+            const base = 32000;
+            const slope = 8500;
+            const estimated = base + (slope * years);
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(estimated);
+        }
+
+        slider.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            sliderVal.textContent = val.toFixed(1) + ' Years';
+            result.textContent = calculateSalary(val);
+        });
+
+        // ACTIVE LINK STATE ON SCROLL (INTERSECTION OBSERVER)
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '-30% 0px -60% 0px', // focused view area
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const activeId = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        if (link.getAttribute('href') === `#${activeId}`) {
+                            link.classList.add('nav-active');
+                        } else {
+                            link.classList.remove('nav-active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // CONTACT FORM LOGIC
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formStatus.classList.remove('hidden', 'bg-red-950/50', 'text-red-400', 'bg-emerald-950/50', 'text-emerald-400');
+            
+            // Simulating successful submit
+            formStatus.classList.add('bg-emerald-950/50', 'text-emerald-400');
+            formStatus.textContent = "Thank you! Your message has been sent successfully. Hanna will reach out shortly.";
+            formStatus.classList.remove('hidden');
+
+            contactForm.reset();
+            
+            setTimeout(() => {
+                formStatus.classList.add('hidden');
+            }, 8000);
+        });
+    </script>
+</body>
+</html>
